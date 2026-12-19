@@ -26,10 +26,10 @@ class Amyria_v0Character : public ACharacter
 	GENERATED_BODY()
 
 	/**  movement speed constants (m/s)*/
-	static const uint8 walkSpeed = 3;
-	static const uint8 jogSpeed = 5;
-	static const uint8 sprintSpeed = 8;
-	static const uint8 swimSpeed = 2;
+	static const uint8 WALK_SPEED = 1;
+	static const uint8 JOG_SPEED = 3;
+	static const uint8 SPRINT_SPEED = 6;
+	static const uint8 SWIM_SPEED = 2;
 
 	/** Camera boom positioning the camera behind the character */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
@@ -68,6 +68,14 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* MouseLookAction;
 
+	/** Walk Look Input Action */
+	UPROPERTY(EditAnywhere, Category="Input")
+	UInputAction* WalkAction;
+
+	/** Sprint Look Input Action */
+	UPROPERTY(EditAnywhere, Category="Input")
+	UInputAction* SprintAction;
+
 public:
 
 	/** Constructor */
@@ -103,6 +111,21 @@ public:
 	/** Handles jump pressed inputs from either controls or UI interfaces */
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void DoJumpEnd();
+
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void DoSprintStart();
+
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void DoSprintEnd();
+
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void DoWalkStart();
+
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void DoWalkEnd();
+
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void UpdateMovementSpeed();
 
 public:
 
