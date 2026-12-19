@@ -66,6 +66,14 @@ void Amyria_v0Character::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 
 		// Looking
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &Amyria_v0Character::Look);
+
+		// Sprinting
+		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Started, this, &Amyria_v0Character::DoSprintStart);
+		EnhancedInputComponent->BindAction(SprintAction, ETriggerEvent::Completed, this, &Amyria_v0Character::DoSprintEnd);
+
+		// Walking
+		EnhancedInputComponent->BindAction(WalkAction, ETriggerEvent::Started, this, &Amyria_v0Character::DoWalkStart);
+		EnhancedInputComponent->BindAction(WalkAction, ETriggerEvent::Completed, this, &Amyria_v0Character::DoWalkEnd);
 	}
 	else
 	{
@@ -131,4 +139,53 @@ void Amyria_v0Character::DoJumpEnd()
 {
 	// signal the character to stop jumping
 	StopJumping();
+}
+
+void Amyria_v0Character::DoSprintStart()
+{
+    movementMode = 2;
+    UpdateMovementSpeed();
+}
+
+void Amyria_v0Character::DoSprintEnd()
+{
+    if (movementMode == 2)
+    {
+        movementMode = 1;
+        UpdateMovementSpeed();
+    }
+}
+
+void Amyria_v0Character::DoWalkStart()
+{
+    movementMode = 0;
+    UpdateMovementSpeed();
+}
+
+void Amyria_v0Character::DoWalkEnd()
+{
+    if (movementMode == 0)
+    {
+        movementMode = 1;
+        UpdateMovementSpeed();
+    }
+}
+
+void Amyria_v0Character::UpdateMovementSpeed()
+{
+    switch (movementMode)
+	{
+        case 0:
+            GetCharacterMovement()->MaxWalkSpeed = WALK_SPEED*100;
+            break;
+        case 1:
+            GetCharacterMovement()->MaxWalkSpeed = JOG_SPEED*100;
+            break;
+        case 2:
+            GetCharacterMovement()->MaxWalkSpeed = SPRINT_SPEED*100;
+            break;
+        default:
+            GetCharacterMovement()->MaxWalkSpeed = WALK_SPEED*100;
+            break;
+    }
 }
